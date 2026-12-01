@@ -1,0 +1,337 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+}
+
+body {
+    overflow-wrap: anywhere;
+}
+
+header {
+    min-height: 0;
+    padding: 28px 16px 20px;
+}
+
+.header-actions {
+    position: static;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.menu {
+    padding: 13px;
+}
+
+.menu ul {
+    justify-content: flex-start;
+}
+
+.menu a {
+    padding: 6px 8px;
+    font-size: 0.88rem;
+}
+
+main {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+    padding: 12px;
+}
+
+main > section {
+    margin-bottom: 16px;
+    padding: 19px 16px;
+}
+
+#catalogo #celulares,
+#catalogo #laptops,
+#catalogo #consolas {
+    min-width: 0;
+    padding: 8px;
+}
+
+#catalogo #celulares,
+#catalogo #laptops,
+#catalogo #consolas {
+    overflow: visible;
+}
+
+#catalogo #celulares table,
+#catalogo #laptops table,
+#catalogo #consolas table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+#catalogo #celulares thead,
+#catalogo #laptops thead,
+#catalogo #consolas thead,
+#catalogo #celulares tbody,
+#catalogo #laptops tbody,
+#catalogo #consolas tbody,
+#catalogo #celulares tfoot,
+#catalogo #laptops tfoot,
+#catalogo #consolas tfoot {
+    display: block;
+    width: 100%;
+}
+
+#catalogo #celulares thead tr:first-child,
+#catalogo #laptops thead tr:first-child,
+#catalogo #consolas thead tr:first-child,
+#catalogo #celulares thead tr:first-child th,
+#catalogo #laptops thead tr:first-child th,
+#catalogo #consolas thead tr:first-child th {
+    display: block;
+    width: 100%;
+}
+
+#catalogo #celulares thead tr:nth-child(2),
+#catalogo #laptops thead tr:nth-child(2),
+#catalogo #consolas thead tr:nth-child(2) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+#catalogo #celulares tbody tr,
+#catalogo #laptops tbody tr,
+#catalogo #consolas tbody tr {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    border: 1px solid #d5e0e8;
+    border-radius: 6px;
+    background: #fff;
+}
+
+#catalogo #celulares tbody td,
+#catalogo #laptops tbody td,
+#catalogo #consolas tbody td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+#catalogo #celulares tbody td:nth-child(1)::before,
+#catalogo #laptops tbody td:nth-child(1)::before,
+#catalogo #consolas tbody td:nth-child(1)::before {
+    content: "Producto: ";
+    color: #003d82;
+    font-weight: bold;
+}
+
+#catalogo #celulares tbody td:nth-child(2)::before,
+#catalogo #laptops tbody td:nth-child(2)::before,
+#catalogo #consolas tbody td:nth-child(2)::before {
+    content: "Detalles: ";
+    color: #003d82;
+    font-weight: bold;
+}
+
+#catalogo #celulares tbody td:nth-child(3)::before,
+#catalogo #laptops tbody td:nth-child(3)::before,
+#catalogo #consolas tbody td:nth-child(3)::before {
+    content: "Precio: ";
+    color: #003d82;
+    font-weight: bold;
+}
+
+#catalogo #celulares tfoot tr,
+#catalogo #laptops tfoot tr,
+#catalogo #consolas tfoot tr,
+#catalogo #celulares tfoot td,
+#catalogo #laptops tfoot td,
+#catalogo #consolas tfoot td {
+    display: block;
+    width: 100%;
+}
+
+#catalogo #celulares tfoot td,
+#catalogo #laptops tfoot td,
+#catalogo #consolas tfoot td {
+    min-width: 0;
+    padding: 8px 10px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#ofertas .offer-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+#ofertas .offer-image {
+    width: min(100%, 420px);
+    justify-self: center;
+}
+
+.video-responsive {
+    width: 100%;
+}
+
+form {
+    width: 100%;
+    padding: 16px;
+}
+
+.auth-dialog {
+    width: calc(100% - 24px);
+    padding: 16px;
+}
+
+footer {
+    padding: 24px 16px;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 700px) {
+    header {
+        padding: 38px 5vw 28px;
+    }
+
+    .header-actions {
+        position: absolute;
+        top: 20px;
+        right: 5vw;
+        margin-bottom: 0;
+    }
+
+    .menu ul {
+        justify-content: center;
+    }
+
+    .menu a {
+        padding: 7px 11px;
+        font-size: 0.93rem;
+    }
+
+    main {
+        width: min(1120px, calc(100% - 40px));
+        margin: 34px auto;
+        padding: 20px;
+    }
+
+    main > section {
+        margin-bottom: 24px;
+        padding: clamp(20px, 4vw, 34px);
+    }
+
+    #ofertas .offer-feature {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 36%);
+        gap: clamp(18px, 4vw, 36px);
+    }
+
+    #ofertas .offer-image {
+        width: 100%;
+        justify-self: end;
+    }
+
+    form {
+        max-width: 680px;
+        padding: 24px;
+    }
+
+    .auth-dialog {
+        width: min(720px, calc(100% - 32px));
+        padding: 20px;
+    }
+
+    footer {
+        padding: 28px 5vw;
+    }
+}
+
+@media (min-width: 1024px) {
+    main {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-areas:
+            "empresa empresa empresa empresa"
+            "catalogo catalogo catalogo catalogo"
+            "servicios servicios ofertas ofertas"
+            "videos videos videos videos"
+            "aside aside aside aside";
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    main > section {
+        min-width: 0;
+        margin: 0;
+    }
+
+    main > #empresa { grid-area: empresa; }
+    main > #catalogo { grid-area: catalogo; }
+    main > #servicios { grid-area: servicios; }
+    main > #ofertas { grid-area: ofertas; }
+    main > #videos { grid-area: videos; }
+    main > aside { grid-area: aside; }
+
+    #empresa {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 24px;
+    }
+
+    #empresa > h2 {
+        grid-column: 1 / -1;
+    }
+
+    #catalogo {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    #catalogo > h2,
+    #catalogo > p {
+        grid-column: 1 / -1;
+    }
+
+    #catalogo #celulares,
+    #catalogo #laptops,
+    #catalogo #consolas {
+        min-width: 0;
+        margin: 0;
+    }
+
+    #videos .video-responsive {
+        max-width: none;
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
+@media print {
+    *,
+    *::before,
+    *::after {
+        color: #000 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        border-color: #000 !important;
+        filter: grayscale(100%) !important;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: underline;
+    }
+}

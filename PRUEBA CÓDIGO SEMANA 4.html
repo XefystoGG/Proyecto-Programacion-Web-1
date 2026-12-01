@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Desarrollador Web" />
+    <meta name="description" content="Sitio web piloto de empresa de tecnología: catálogo de productos, ofertas semanales y servicios al cliente" />
+    <title>TechPro Solutions - Innovación y Tecnología</title>
+    
+    <!-- Vinculación de CSS Externo: Modelo de formato visual (Regla @import) -->
+    <style type="text/css">
+        @import url("servicios.css") screen;
+    </style>
+
+    <!-- Vinculación de CSS Externo: Modelo de formato visual (Etiqueta link) -->
+    <link rel="stylesheet" type="text/css" href="tablas.css" media="screen" />
+
+    <!-- Estilos Internos / Incrustados -->
+    <style type="text/css">
+        /* Reglas CSS para la sección Quiénes Somos */
+        #empresa {
+            background-color: #f4f7f6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #0056b3;
+            margin-bottom: 20px;
+        }
+        #empresa h2 {
+            color: #003d82;
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+        }
+        #empresa h3 {
+            color: #0056b3;
+            font-family: Arial, sans-serif;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        #empresa p {
+            color: #333333;
+            font-family: Verdana, sans-serif;
+            font-size: medium;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        /* Estilos generales remanentes (Videos, Formularios) */
+        .video-responsive { position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 9; overflow: hidden; margin: 0 0 20px; }
+        .video-responsive iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        img { max-width: 100%; height: auto; }
+        
+        form { background: #f9f9f9; padding: 20px; border: 1px solid #ccc; max-width: 600px; margin-bottom: 20px; border-radius: 5px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .form-group input[type="text"], .form-group input[type="password"], .form-group input[type="email"], .form-group input[type="tel"], .form-group input[type="date"], .form-group select, .form-group textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 15px; background-color: #0056b3; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #003d82; }
+    </style>
+    <link rel="stylesheet" type="text/css" href="general.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="responsive.css" />
+    <style>
+        /* Estilo específico de los formularios de acceso y registro */
+        #acceso form,
+        #registro form {
+            padding: 24px;
+            border: 1px solid #c9d9e8;
+            border-radius: 10px;
+            background: #f4f7f6;
+            box-shadow: 0 6px 18px rgba(0, 61, 130, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            color: #003d82;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            margin-top: 5px;
+            padding: 10px 12px;
+            border: 1px solid #b8c7d1;
+            border-radius: 6px;
+            color: #263238;
+            background-color: #fff;
+            transition: border-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            margin: 8px 5px 0 0;
+            accent-color: #0056b3;
+        }
+
+        #acceso input:focus,
+        #registro input:focus,
+        #registro select:focus,
+        #registro textarea:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.16);
+        }
+
+        #acceso button[type="submit"],
+        #registro button[type="submit"] {
+            min-width: 120px;
+            padding: 11px 18px;
+            border-radius: 6px;
+            background-color: #0056b3;
+            font-weight: 700;
+        }
+
+        #acceso button[type="submit"]:hover,
+        #registro button[type="submit"]:hover {
+            background-color: #003d82;
+        }
+
+        @media (max-width: 480px) {
+            #acceso form,
+            #registro form {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TechPro Solutions</h1>
+        <p><strong>Innovación tecnológica al alcance de tus manos</strong></p>
+        <div class="header-actions">
+            <button type="button" data-open-dialog="acceso-dialog">Iniciar Sesión</button>
+            <button type="button" data-open-dialog="registro-dialog">Registrarse</button>
+        </div>
+        <nav class="menu">
+            <p><strong>Menú de navegación:</strong></p>
+            <ul>
+                <li><a href="#empresa">Nuestra Empresa</a></li>
+                <li><a href="#catalogo">Catálogo de Productos</a></li>
+                <li><a href="#celulares">Categoría: Celulares</a></li>
+                <li><a href="#laptops">Categoría: Laptops</a></li>
+                <li><a href="#consolas">Categoría: Consolas de Juego</a></li>
+                <li><a href="#ofertas">Ofertas de la Semana</a></li>
+                <li><a href="#servicios">Servicios al Cliente</a></li>
+                <li><a href="#contacto">Contacto y Horarios</a></li>
+                <li><a href="#videos">Videos Relacionados</a></li>
+                <li><a href="#acceso">Acceso de Usuarios</a></li>
+                <li><a href="#registro">Registro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="empresa">
+            <h2>Información de la Empresa</h2>
+            <article>
+                <h3>¿Quiénes Somos?</h3>
+                <p>Somos <strong>TechPro Solutions</strong>, una empresa especializada en la comercialización de equipamiento tecnológico de última generación y soluciones integrales de soporte técnico para hogares y empresas.</p>
+                <p>Nuestra tienda física y plataforma digital integran asesoría experta, despacho a nivel nacional y respaldo técnico certificado para garantizar una experiencia de compra confiable y eficiente.</p>
+            </article>
+            <article>
+                <h3>Misión</h3>
+                <p>Proveer productos tecnológicos de <strong>alta calidad y rendimiento</strong>, acompañados de un servicio de asesoría y postventa de excelencia que potencie la productividad y conectividad de nuestros clientes.</p>
+            </article>
+            <article>
+                <h3>Visión</h3>
+                <p>Consolidarnos a nivel nacional como la empresa líder en distribución de tecnología y <strong>referente en innovación y atención al cliente</strong> dentro del mercado electrónico.</p>
+            </article>
+        </section>
+
+        <section id="catalogo">
+            <h2>Catálogo de Productos</h2>
+            <p>Explora nuestras categorías de equipamiento tecnológico con disponibilidad inmediata en tienda:</p>
+
+            <section id="celulares">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="3">Categoría: Celulares</th>
+                        </tr>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Detalles Técnicos</th>
+                            <th>Precio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Smartphone Alpha Pro 5G</strong></td>
+                            <td>Pantalla AMOLED de 6.7 pulgadas, procesador Octa-Core de 3.2 GHz, RAM de 12 GB, almacenamiento de 256 GB y cámara triple de 108 MP.</td>
+                            <td>$649.990 CLP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Smartphone Nova Lite 5G</strong></td>
+                            <td>Pantalla IPS de 6.5 pulgadas, memoria RAM de 8 GB, almacenamiento de 128 GB y batería de carga rápida de 5000 mAh.</td>
+                            <td>$299.990 CLP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Smartphone Titan Fold Ultra</strong></td>
+                            <td>Pantalla plegable Dynamic AMOLED de 7.6 pulgadas, procesador de 8 núcleos, RAM de 16 GB y almacenamiento interno de 512 GB.</td>
+                            <td>$1.099.990 CLP</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2"><strong>Total de modelos disponibles en Celulares:</strong></td>
+                            <td>3 equipos en stock</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+
+            <section id="laptops">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="3">Categoría: Laptops</th>
+                        </tr>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Detalles Técnicos</th>
+                            <th>Precio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Laptop Ultrabook Zenith X15</strong></td>
+                            <td>Chasis de aluminio, pantalla Full HD de 15.6 pulgadas, procesador de 12 núcleos, RAM DDR5 de 16 GB y unidad SSD NVMe de 1 TB.</td>
+                            <td>$899.990 CLP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Laptop Workstation ProBook G9</strong></td>
+                            <td>Pantalla de 14 pulgadas antirreflejo, procesador de alto rendimiento, RAM de 32 GB, SSD de 512 GB y tarjeta gráfica dedicada de 6 GB.</td>
+                            <td>$1.190.000 CLP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Laptop Gamer NitroBlade RTX</strong></td>
+                            <td>Pantalla IPS de 16 pulgadas a 165 Hz, procesador de 14 núcleos, RAM DDR5 de 32 GB, SSD de 1 TB y tarjeta gráfica dedicada de 8 GB.</td>
+                            <td>$1.349.990 CLP</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2"><strong>Total de modelos disponibles en Laptops:</strong></td>
+                            <td>3 equipos en stock</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+
+            <section id="consolas">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="3">Categoría: Consolas de Juego</th>
+                        </tr>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Detalles Técnicos</th>
+                            <th>Precio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Consola NextGen Station 5 (Edición Estándar)</strong></td>
+                            <td>Resolución nativa 4K a 120 Hz, trazado de rayos por hardware, unidad SSD ultrarrápida de 1 TB e incluye dos controles inalámbricos hápticos.</td>
+                            <td>$589.990 CLP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consola Híbrida PocketPlay OLED</strong></td>
+                            <td>Pantalla portátil OLED de 7 pulgadas, modo televisor y portátil, 64 GB de memoria interna expandible y controles desmontables.</td>
+                            <td>$369.990 CLP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consola X-Core Series Pro 1TB</strong></td>
+                            <td>Arquitectura de 12 Teraflops, reproducción 4K HDR hasta 120 FPS, almacenamiento SSD NVMe de 1 TB y compatibilidad retroactiva.</td>
+                            <td>$569.990 CLP</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2"><strong>Total de modelos disponibles en Consolas de Juego:</strong></td>
+                            <td>3 equipos en stock</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+        </section>
+
+        <section id="ofertas">
+            <h2>Ofertas de la Semana</h2>
+            <article>
+                <h3>Promoción Destacada: Smartphone Alpha Pro 5G (20% de Descuento)</h3>
+                <div class="offer-feature">
+                    <p>Durante esta semana, adquiere el <strong>Smartphone Alpha Pro 5G</strong> al precio promocional de <strong>$519.990 CLP</strong> (precio normal: $649.990 CLP). Este equipo destaca por su pantalla AMOLED de 120 Hz, conectividad 5G de baja latencia y sistema de cámaras de alta resolución.</p>
+                    <figure class="offer-image">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="Fotografía promocional del Smartphone Alpha Pro 5G" width="320" height="240" />
+                        <figcaption>20% de descuento esta semana</figcaption>
+                    </figure>
+                </div>
+                <h4>Audio de texto de ejemplo Lorem ipsum</h4>
+                <audio controls>
+                    <source src="lorem-ipsum.wav" type="audio/wav">
+                    Tu navegador no soporta el elemento de audio HTML5.
+                </audio>
+                <h4>Presentación y características audiovisuales del equipo</h4>
+                <div class="video-responsive">
+                    <iframe width="1337" height="752" src="https://www.youtube.com/embed/6HPZQ4GBti0" title="Samsung Galaxy Alpha Pro 5G" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
+                </div>
+                <h4>Pasos para canjear esta oferta semanal:</h4>
+                <ol>
+                    <li>Selecciona el equipo <strong>Smartphone Alpha Pro 5G</strong> en nuestro catálogo o sucursal.</li>
+                    <li>Menciona el código promocional <strong>TECHPRO20</strong> antes de emitir la factura o boleta.</li>
+                    <li>Recibe tu descuento inmediato junto con un cargador rápido certificado de regalo.</li>
+                </ol>
+                <p>
+                    Para conocer más detalles técnicos e históricos sobre esta tecnología, consulta el artículo sobre 
+                    <a href="https://es.wikipedia.org/wiki/Tel%C3%A9fono_inteligente" target="_blank" rel="noopener noreferrer">Teléfono inteligente en Wikipedia</a>.
+                </p>
+            </article>
+        </section>
+
+        <section id="servicios">
+            <h2>Servicios al Cliente &amp; Soporte T&eacute;cnico</h2>
+            <p>En <strong>TechPro Solutions&reg;</strong> ofrecemos acompa&ntilde;amiento integral para garantizar la <em>m&aacute;xima continuidad operativa</em> de tu equipamiento tecnol&oacute;gico:</p>
+            <dl>
+                <dt>1. Diagn&oacute;stico y Reparaci&oacute;n de Hardware</dt>
+                <dd>
+                    <strong><u>Descripci&oacute;n del servicio:</u></strong> Evaluaci&oacute;n t&eacute;cnica en laboratorio para celulares, laptops y consolas de juego. Incluye limpieza electr&oacute;nica por ultrasonido, cambio de pasta t&eacute;rmica y reemplazo de componentes originales certificados.<br>
+                    <em>Tarifa referencial internacional desde 25&euro; (con ajuste exacto sin recargos de &#162; / &cent; adicionales en facturaci&oacute;n electr&oacute;nica).</em>
+                </dd>
+                <dt>2. Configuraci&oacute;n, Optimizaci&oacute;n &amp; Respaldo de Datos</dt>
+                <dd>
+                    <strong><u>Descripci&oacute;n del servicio:</u></strong> Instalaci&oacute;n de sistemas operativos, migraci&oacute;n a unidades de estado s&oacute;lido (SSD), eliminaci&oacute;n de <em>software malicioso</em> y recuperaci&oacute;n segura de informaci&oacute;n cr&iacute;tica para usuarios y empresas.
+                </dd>
+                <dt>3. Garant&iacute;a Extendida TechCare&reg; y Asistencia Remota 24/7</dt>
+                <dd>
+                    <strong><u>Descripci&oacute;n del servicio:</u></strong> Cobertura preferencial ante fallas el&eacute;ctricas y soporte en l&iacute;nea inmediato. ¡Importante! Todos nuestros planes de servicio incluyen <strong><em><u>atenci&oacute;n prioritaria en sucursal y diagn&oacute;stico inicial sin costo</u></em></strong>.
+                </dd>
+            </dl>
+        </section>
+
+        <section id="videos">
+            <h2>Videos Relacionados</h2>
+            <p>Descubre las características de los últimos productos tecnológicos en acción.</p>
+            <div class="video-responsive">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/SRiV0RgHWI0" title="Review Tecnológico" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="origin" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <dialog id="acceso-dialog" class="auth-dialog" aria-labelledby="acceso-titulo">
+            <button type="button" class="dialog-close" aria-label="Cerrar">×</button>
+            <section id="acceso">
+                <h2 id="acceso-titulo">Acceso de Usuarios</h2>
+                <form action="/login" method="POST">
+                    <div class="form-group">
+                        <label for="usuario">Nombre de usuario:</label>
+                        <input type="text" id="usuario" name="usuario" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña:</label>
+                        <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    <button type="submit">Enviar</button>
+                </form>
+            </section>
+        </dialog>
+
+        <dialog id="registro-dialog" class="auth-dialog" aria-labelledby="registro-titulo">
+            <button type="button" class="dialog-close" aria-label="Cerrar">×</button>
+            <section id="registro">
+                <h2 id="registro-titulo">Registro de Nuevos Usuarios</h2>
+                <form action="/registrar" method="POST">
+                    <div class="form-group">
+                        <label for="nombre_completo">Nombre y Apellido:</label>
+                        <input type="text" id="nombre_completo" name="nombre_completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo_doc">Tipo de documento:</label>
+                        <select id="tipo_doc" name="tipo_doc" required>
+                            <option value="">Seleccione una opción...</option>
+                            <option value="DNI">DNI</option>
+                            <option value="RUT">RUT</option>
+                            <option value="Cedula">Cédula</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="num_doc">Número de documento:</label>
+                        <input type="text" id="num_doc" name="num_doc" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha_nac">Fecha de nacimiento:</label>
+                        <input type="date" id="fecha_nac" name="fecha_nac" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Sexo:</label><br>
+                        <input type="radio" id="sexo_m" name="sexo" value="Masculino" required>
+                        <label for="sexo_m" style="display:inline; font-weight:normal;">Masculino</label>
+                        <input type="radio" id="sexo_f" name="sexo" value="Femenino" required>
+                        <label for="sexo_f" style="display:inline; font-weight:normal;">Femenino</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono móvil:</label>
+                        <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{9}" title="Ingrese 9 dígitos numéricos">
+                    </div>
+                    <div class="form-group">
+                        <label for="comentarios">Comentarios:</label>
+                        <textarea id="comentarios" name="comentarios" rows="4" placeholder="Ingrese información adicional aquí..."></textarea>
+                    </div>
+                    <button type="submit">Registrar</button>
+                </form>
+            </section>
+        </dialog>
+
+        <aside>
+            <h3>Horario de Atenci&oacute;n Presencial</h3>
+            <p>Lunes a viernes de 09:00 a 18:30 horas | S&aacute;bados de 10:00 a 14:00 horas.</p>
+        </aside>
+
+    </main>
+
+    <footer id="contacto">
+        <address>
+            <strong>Contacto TechPro Solutions&reg;:</strong><br>
+            Direcci&oacute;n: Av. Libertador Bernardo O'Higgins 1450, Santiago, Chile.<br>
+            Correo electr&oacute;nico: <a href="mailto:contacto@techprosolutions.cl">contacto@techprosolutions.cl</a> | 
+            Tel&eacute;fono: <a href="tel:+56223456789">+56 2 2345 6789</a>
+        </address>
+        <p><small>&copy; 2026 TechPro Solutions&reg;. Todos los derechos reservados.</small></p>
+    </footer>
+
+    <script>
+        const authDialogs = {
+            "acceso-dialog": document.getElementById("acceso-dialog"),
+            "registro-dialog": document.getElementById("registro-dialog")
+        };
+
+        document.querySelectorAll("[data-open-dialog]").forEach((button) => {
+            button.addEventListener("click", () => {
+                authDialogs[button.dataset.openDialog].showModal();
+            });
+        });
+
+        document.querySelectorAll(".auth-dialog").forEach((dialog) => {
+            dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+            dialog.addEventListener("click", (event) => {
+                if (event.target === dialog) {
+                    dialog.close();
+                }
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                const openDialog = Object.values(authDialogs).find((dialog) => dialog.open);
+                if (openDialog) {
+                    event.preventDefault();
+                    openDialog.close();
+                }
+            }
+        });
+
+        document.querySelectorAll('a[href="#acceso"], a[href="#registro"]').forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+                const dialogId = link.getAttribute("href") === "#acceso" ? "acceso-dialog" : "registro-dialog";
+                authDialogs[dialogId].showModal();
+            });
+        });
+    </script>
+</body>
+</html>

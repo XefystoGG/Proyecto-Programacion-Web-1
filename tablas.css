@@ -1,0 +1,120 @@
+#catalogo #celulares,
+#catalogo #laptops,
+#catalogo #consolas {
+    margin-bottom: 22px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: 8px;
+    scrollbar-color: #8aaecb #eaf2f8;
+}
+
+#catalogo #celulares table,
+#catalogo #laptops table,
+#catalogo #consolas table {
+    width: 100%;
+    min-width: 620px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #263238;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background-color: #fff;
+    box-shadow: 0 3px 12px rgba(0, 45, 93, 0.08);
+}
+
+#catalogo #celulares th,
+#catalogo #celulares td,
+#catalogo #laptops th,
+#catalogo #laptops td,
+#catalogo #consolas th,
+#catalogo #consolas td {
+    padding: 12px 14px;
+    border-right: 1px solid #d5e0e8;
+    border-bottom: 1px solid #d5e0e8;
+    text-align: left;
+    vertical-align: top;
+}
+
+#catalogo #celulares tr > :first-child,
+#catalogo #laptops tr > :first-child,
+#catalogo #consolas tr > :first-child {
+    border-left: 1px solid #d5e0e8;
+}
+
+#catalogo #celulares thead tr:first-child th,
+#catalogo #laptops thead tr:first-child th,
+#catalogo #consolas thead tr:first-child th {
+    padding: 14px;
+    border-color: #003d82;
+    text-align: center;
+    letter-spacing: 0.03em;
+}
+
+#catalogo #celulares thead,
+#catalogo #laptops thead,
+#catalogo #consolas thead {
+    color: #fff;
+    background-color: #0056b3;
+}
+
+#catalogo #celulares thead tr:nth-child(2) th,
+#catalogo #laptops thead tr:nth-child(2) th,
+#catalogo #consolas thead tr:nth-child(2) th {
+    background-color: #0056b3;
+    font-size: 0.92rem;
+}
+
+#catalogo #celulares thead tr:first-child,
+#catalogo #laptops thead tr:first-child,
+#catalogo #consolas thead tr:first-child {
+    background-color: #003d82;
+    font-size: 1.05rem;
+}
+
+#catalogo #celulares tbody td:first-child,
+#catalogo #laptops tbody td:first-child,
+#catalogo #consolas tbody td:first-child {
+    min-width: 210px;
+    color: #003d82;
+}
+
+#catalogo #celulares tbody td:last-child,
+#catalogo #laptops tbody td:last-child,
+#catalogo #consolas tbody td:last-child {
+    min-width: 135px;
+    color: #003d82;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#catalogo #celulares tbody tr:nth-child(even),
+#catalogo #laptops tbody tr:nth-child(even),
+#catalogo #consolas tbody tr:nth-child(even) {
+    background-color: #f4f7f6;
+}
+
+#catalogo #celulares tfoot,
+#catalogo #laptops tfoot,
+#catalogo #consolas tfoot {
+    background-color: #e5eef7;
+    font-weight: bold;
+}
+
+#catalogo #celulares tfoot td,
+#catalogo #laptops tfoot td,
+#catalogo #consolas tfoot td {
+    border-bottom: 0;
+    color: #003d82;
+}
+
+@media (max-width: 640px) {
+    #catalogo #celulares th,
+    #catalogo #celulares td,
+    #catalogo #laptops th,
+    #catalogo #laptops td,
+    #catalogo #consolas th,
+    #catalogo #consolas td {
+        padding: 10px 12px;
+    }
+}
